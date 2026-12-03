@@ -94,15 +94,16 @@
         <span class="tag" data-i18n="w2.tag">Samodzielnie</span>
         <h3>Ramvo Premium</h3>
         <div class="big"><span data-price="cheapest">—</span></div>
-        <p data-i18n="w2.sub">Ramvo AI układa plany i odpowiada na pytania. Pierwsze 7 dni za darmo.</p>
+        <p data-i18n="w2.sub">Ramvo AI układa plany i odpowiada na pytania. Pierwsze 7 dni po starcie płatności za darmo.</p>
         <ul class="checks" data-i18n="w2.list"><li>Czat z Ramvo AI</li><li>Plany treningowe i żywieniowe AI</li><li>Analiza postępów</li><li>Dziennik posiłków ze skanerem</li></ul>
         <a class="pill pill-primary" href="/#signup-section" data-i18n="w2.cta">Zapisz się na listę</a>
       </div>
       <div class="way" style="--c: var(--accent-2)">
         <span class="tag" data-i18n="w3.tag">Przed startem</span>
         <h3 data-i18n="w3.title">Lista oczekujących</h3>
-        <div class="big" data-i18n="w3.big">Premium na zawsze za darmo</div>
-        <p data-i18n="w3.sub">Zapisz się teraz, a Ramvo Premium będzie dla Ciebie darmowe na zawsze. Dostęp włączy się sam, gdy założysz konto na ten sam e-mail.</p>
+        <div class="big" data-i18n="w3.big">Pierwsze 100 osób: Premium na zawsze za darmo</div>
+        <p data-i18n="w3.sub">Kolejne osoby: 3 miesiące za darmo. Dostęp włączy się sam, gdy założysz konto na ten sam e-mail.</p>
+        <p id="places" hidden style="font-weight:700"></p>
         <a class="pill" style="background: var(--accent-2); color: #fff" href="/#signup-section" data-i18n="w3.cta">Zapisz się</a>
       </div>
     </div>
@@ -122,9 +123,9 @@
     <div class="head reveal"><h2 data-i18n="faq.title">Pytania o Premium</h2></div>
     <div class="faq-list reveal" id="faq-list">
       <details class="faq-item"><summary data-i18n="faq.1.q">Czy potrzebuję Premium, jeśli mam trenera?</summary><p data-i18n="faq.1.a">Nie. Z trenerem korzystasz z Ramvo bezpłatnie. Jeśli masz Premium i dołączysz do trenera, subskrypcja skończy się z końcem opłaconego okresu.</p></details>
-      <details class="faq-item"><summary data-i18n="faq.2.q">Jak działa okres próbny?</summary><p data-i18n="faq.2.a">Masz 7 dni pełnego Premium bez karty. Przed końcem przypomnimy Ci mailem. Nic nie zostanie pobrane automatycznie.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.2.q">Jak działa okres próbny?</summary><p data-i18n="faq.2.a">Ramvo jest za darmo do uruchomienia płatności, planowanego na 1 lutego 2027. Potem masz 7 dni Premium bez podawania karty. Przypomnimy Ci mailem przed końcem, a nic nie zostanie pobrane automatycznie.</p></details>
       <details class="faq-item"><summary data-i18n="faq.3.q">Jak zrezygnować?</summary><p data-i18n="faq.3.a">W ustawieniach subskrypcji w App Store lub Google Play, w każdej chwili. Premium działa do końca opłaconego okresu, a Twoja historia zostaje.</p></details>
-      <details class="faq-item"><summary data-i18n="faq.4.q">Jestem na liście oczekujących. Czy zapłacę?</summary><p data-i18n="faq.4.a">Nie. Osoby z listy oczekujących mają Premium za darmo na zawsze. Załóż konto na ten sam adres e-mail, a dostęp włączy się sam.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.4.q">Jestem na liście oczekujących. Czy zapłacę?</summary><p data-i18n="faq.4.a">Pierwsze 100 osób nie płaci: ma Premium na zawsze za darmo. Późniejsze zapisy dają 3 miesiące Premium. Okres zaczyna się po uruchomieniu płatności albo, jeśli założysz konto później, w dniu jego założenia. Nie łączy się z 7-dniowym okresem próbnym. Potem samodzielnie zdecydujesz, czy kupić subskrypcję. Nic nie zostanie pobrane automatycznie. Zapisy sprzed 4 grudnia 2026 zachowują Premium na zawsze.</p></details>
       <details class="faq-item"><summary data-i18n="faq.5.q">Czy Ramvo AI zastępuje lekarza lub dietetyka?</summary><p data-i18n="faq.5.a">Nie. Ramvo AI daje ogólne wskazówki i plany. Przy chorobach, ciąży lub kontuzjach skonsultuj się ze specjalistą.</p></details>
     </div>
   </section>
@@ -132,7 +133,7 @@
   <section id="final">
     <div class="final reveal">
       <h2 data-i18n="final.title">Zapisz się przed startem</h2>
-      <p data-i18n="final.sub">Osoby z listy oczekujących dostaną Ramvo Premium za darmo na zawsze.</p>
+      <p data-i18n="final.sub">Pierwsze 100 osób z listy ma Premium za darmo na zawsze. Późniejsze zapisy dają 3 miesiące za darmo.</p>
       <div class="ctas"><a href="/#signup-section" class="pill pill-primary" data-i18n="final.cta">Zapisz się na listę</a></div>
     </div>
     <p class="note" data-i18n="legal.note">Szczegóły: <a href="/legal/subscriptions/">Warunki subskrypcji i płatności</a> · <a href="/legal/ai/">Informacja o Ramvo AI</a></p>
@@ -161,14 +162,14 @@ RamvoPricing.start({
       'hero.title': 'Trenujesz sam? <em>Ramvo AI jest Twoim trenerem.</em>',
       'hero.lede': 'Plany treningowe i żywieniowe, czat i analiza postępów w jednej aplikacji. Z prawdziwym trenerem Ramvo jest dla Ciebie bezpłatne.',
       'iv.month': 'Miesięcznie', 'iv.year': 'Rocznie',
-      cta: 'Zapisz się na listę', soonText: 'Zapisz się na listę oczekujących, a Ramvo Premium będzie dla Ciebie darmowe na zawsze.',
-      'store.note': '7 dni za darmo, bez karty. Premium kupujesz w aplikacji przez App Store lub Google Play; cena w sklepie może się nieznacznie różnić w zależności od kraju. Ceny zawierają VAT.',
+      cta: 'Zapisz się na listę', soonText: 'Pierwsze 100 osób z listy ma Premium za darmo na zawsze. Późniejsze zapisy dają 3 miesiące za darmo.',
+      'store.note': 'Ramvo jest za darmo do uruchomienia płatności. Potem 7 dni za darmo, bez karty. Premium kupujesz w aplikacji przez App Store lub Google Play; cena w sklepie może się nieznacznie różnić w zależności od kraju. Ceny zawierają VAT.',
       'ways.title': 'Trzy sposoby na Ramvo', 'ways.sub': 'Wybierz to, co do Ciebie pasuje. Zawsze możesz zmienić zdanie.',
       'w1.tag': 'Z trenerem', 'w1.title': 'Klient trenera', 'w1.big': '0 zł, zawsze', 'w1.sub': 'Twój trener prowadzi Cię w aplikacji. Za jego usługi płacisz jemu, Ramvo nic nie kosztuje.',
       'w1.list': '<li>Plany od trenera</li><li>Logowanie treningów i posiłków</li><li>Czat i rezerwacje sesji</li><li>Postępy, serie i odznaki</li>', 'w1.cta': 'Znajdź trenera w aplikacji',
-      'w2.tag': 'Samodzielnie', 'w2.sub': 'Ramvo AI układa plany i odpowiada na pytania. Pierwsze 7 dni za darmo.',
+      'w2.tag': 'Samodzielnie', 'w2.sub': 'Ramvo AI układa plany i odpowiada na pytania. Pierwsze 7 dni po starcie płatności za darmo.',
       'w2.list': '<li>Czat z Ramvo AI</li><li>Plany treningowe i żywieniowe AI</li><li>Analiza postępów</li><li>Dziennik posiłków ze skanerem</li>', 'w2.cta': 'Zapisz się na listę',
-      'w3.tag': 'Przed startem', 'w3.title': 'Lista oczekujących', 'w3.big': 'Premium na zawsze za darmo', 'w3.sub': 'Zapisz się teraz, a Ramvo Premium będzie dla Ciebie darmowe na zawsze. Dostęp włączy się sam, gdy założysz konto na ten sam e-mail.', 'w3.cta': 'Zapisz się',
+      'w3.tag': 'Przed startem', 'w3.title': 'Lista oczekujących', 'w3.big': 'Pierwsze 100 osób: Premium na zawsze za darmo', 'w3.sub': 'Kolejne osoby: 3 miesiące za darmo. Dostęp włączy się sam, gdy założysz konto na ten sam e-mail.', 'w3.cta': 'Zapisz się',
       'in.title': 'Co daje Premium',
       'in.1': 'Trener AI na czacie', 'in.1s': 'Pytaj o trening, jedzenie i motywację, o każdej porze.',
       'in.2': 'Plany treningowe', 'in.2s': 'Dopasowane do celu, sprzętu, tempa i kontuzji, które wpiszesz.',
@@ -176,11 +177,11 @@ RamvoPricing.start({
       'in.4': 'Postępy i nawyki', 'in.4s': 'Wykresy, serie i odznaki, które pomagają nie odpuszczać.',
       'faq.title': 'Pytania o Premium',
       'faq.1.q': 'Czy potrzebuję Premium, jeśli mam trenera?', 'faq.1.a': 'Nie. Z trenerem korzystasz z Ramvo bezpłatnie. Jeśli masz Premium i dołączysz do trenera, subskrypcja skończy się z końcem opłaconego okresu.',
-      'faq.2.q': 'Jak działa okres próbny?', 'faq.2.a': 'Masz 7 dni pełnego Premium bez karty. Przed końcem przypomnimy Ci mailem. Nic nie zostanie pobrane automatycznie.',
+      'faq.2.q': 'Jak działa okres próbny?', 'faq.2.a': 'Ramvo jest za darmo do uruchomienia płatności, planowanego na 1 lutego 2027. Potem masz 7 dni Premium bez podawania karty. Przypomnimy Ci mailem przed końcem, a nic nie zostanie pobrane automatycznie.',
       'faq.3.q': 'Jak zrezygnować?', 'faq.3.a': 'W ustawieniach subskrypcji w App Store lub Google Play, w każdej chwili. Premium działa do końca opłaconego okresu, a Twoja historia zostaje.',
-      'faq.4.q': 'Jestem na liście oczekujących. Czy zapłacę?', 'faq.4.a': 'Nie. Osoby z listy oczekujących mają Premium za darmo na zawsze. Załóż konto na ten sam adres e-mail, a dostęp włączy się sam.',
+      'faq.4.q': 'Jestem na liście oczekujących. Czy zapłacę?', 'faq.4.a': 'Pierwsze 100 osób nie płaci: ma Premium na zawsze za darmo. Późniejsze zapisy dają 3 miesiące Premium. Okres zaczyna się po uruchomieniu płatności albo, jeśli założysz konto później, w dniu jego założenia. Nie łączy się z 7-dniowym okresem próbnym. Potem samodzielnie zdecydujesz, czy kupić subskrypcję. Nic nie zostanie pobrane automatycznie. Zapisy sprzed 4 grudnia 2026 zachowują Premium na zawsze.',
       'faq.5.q': 'Czy Ramvo AI zastępuje lekarza lub dietetyka?', 'faq.5.a': 'Nie. Ramvo AI daje ogólne wskazówki i plany. Przy chorobach, ciąży lub kontuzjach skonsultuj się ze specjalistą.',
-      'final.title': 'Zapisz się przed startem', 'final.sub': 'Osoby z listy oczekujących dostaną Ramvo Premium za darmo na zawsze.', 'final.cta': 'Zapisz się na listę',
+      'final.title': 'Zapisz się przed startem', 'final.sub': 'Pierwsze 100 osób z listy ma Premium za darmo na zawsze. Późniejsze zapisy dają 3 miesiące za darmo.', 'final.cta': 'Zapisz się na listę',
       'legal.note': 'Szczegóły: <a href="/legal/subscriptions/">Warunki subskrypcji i płatności</a> · <a href="/legal/ai/">Informacja o Ramvo AI</a>',
       'footer.home': 'Strona główna', 'footer.trainers': 'Cennik dla trenerów', 'footer.legal': 'Dokumenty prawne', 'footer.tagline': '© 2026 Ramvo Ltd &middot; zarejestrowana w Anglii i Walii, nr 17606223 &middot; info@ramvo.app'
     },
@@ -191,14 +192,14 @@ RamvoPricing.start({
       'hero.title': 'Training on your own? <em>Ramvo AI is your coach.</em>',
       'hero.lede': 'Training and meal plans, chat and progress insights in one app. With a real trainer, Ramvo is free for you.',
       'iv.month': 'Monthly', 'iv.year': 'Yearly',
-      cta: 'Join the waitlist', soonText: 'Join the waitlist and Ramvo Premium will be free for you forever.',
-      'store.note': '7 days free, no card. You buy Premium in the app via the App Store or Google Play; the store price may differ slightly by country. Prices include VAT.',
+      cta: 'Join the waitlist', soonText: 'The first 100 people on the waitlist get Premium free forever. Later sign-ups get 3 months free.',
+      'store.note': 'Ramvo is free until payments start. Then 7 days free, no card. You buy Premium in the app via the App Store or Google Play; the store price may differ slightly by country. Prices include VAT.',
       'ways.title': 'Three ways to use Ramvo', 'ways.sub': 'Pick what suits you. You can always change your mind.',
       'w1.tag': 'With a trainer', 'w1.title': "A trainer's client", 'w1.big': 'Free, always', 'w1.sub': 'Your trainer coaches you in the app. You pay them for their services; Ramvo costs you nothing.',
       'w1.list': '<li>Plans from your trainer</li><li>Workout and meal logging</li><li>Chat and session bookings</li><li>Progress, streaks and badges</li>', 'w1.cta': 'Find a trainer in the app',
-      'w2.tag': 'On your own', 'w2.sub': 'Ramvo AI builds your plans and answers your questions. The first 7 days are free.',
+      'w2.tag': 'On your own', 'w2.sub': 'Ramvo AI builds your plans and answers your questions. The first 7 days after payments start are free.',
       'w2.list': '<li>Ramvo AI chat</li><li>AI training and meal plans</li><li>Progress insights</li><li>Meal log with a scanner</li>', 'w2.cta': 'Join the waitlist',
-      'w3.tag': 'Before launch', 'w3.title': 'Waitlist', 'w3.big': 'Premium free forever', 'w3.sub': 'Join now and Ramvo Premium will be free for you forever. It switches on by itself when you sign up with the same e-mail.', 'w3.cta': 'Join',
+      'w3.tag': 'Before launch', 'w3.title': 'Waitlist', 'w3.big': 'First 100: Premium free forever', 'w3.sub': 'After that: 3 months free. It switches on by itself when you sign up with the same e-mail.', 'w3.cta': 'Join',
       'in.title': 'What Premium gives you',
       'in.1': 'An AI coach in chat', 'in.1s': 'Ask about training, food and motivation, any time.',
       'in.2': 'Training plans', 'in.2s': 'Fitted to your goal, equipment, pace and the injuries you enter.',
@@ -206,16 +207,31 @@ RamvoPricing.start({
       'in.4': 'Progress and habits', 'in.4s': 'Charts, streaks and badges that help you keep going.',
       'faq.title': 'Premium questions',
       'faq.1.q': 'Do I need Premium if I have a trainer?', 'faq.1.a': 'No. With a trainer you use Ramvo for free. If you have Premium and join a trainer, your subscription ends at the end of the paid period.',
-      'faq.2.q': 'How does the trial work?', 'faq.2.a': 'You get 7 days of full Premium with no card. We e-mail you before it ends. Nothing is charged automatically.',
+      'faq.2.q': 'How does the trial work?', 'faq.2.a': 'Ramvo is free until payments start, planned for 1 February 2027. Then you get 7 days of Premium with no card. We e-mail you before the trial ends, and nothing is charged automatically.',
       'faq.3.q': 'How do I cancel?', 'faq.3.a': 'In your App Store or Google Play subscription settings, at any time. Premium works until the end of the paid period, and your history stays.',
-      'faq.4.q': 'I am on the waitlist. Will I pay?', 'faq.4.a': 'No. People on the waitlist get Premium free forever. Sign up with the same e-mail and it switches on by itself.',
+      'faq.4.q': 'I am on the waitlist. Will I pay?', 'faq.4.a': 'If you’re one of the first 100, no: Premium is free for you forever. If you joined later, you get 3 months of Premium. They start when payments start or, if later, when you create your account. You don’t get the 7-day trial on top. After that you decide whether to subscribe; nothing is charged automatically. If you joined before 4 December 2026, your Premium stays free forever.',
       'faq.5.q': 'Does Ramvo AI replace a doctor or dietitian?', 'faq.5.a': 'No. Ramvo AI gives general guidance and plans. If you have a condition, are pregnant or injured, talk to a professional.',
-      'final.title': 'Join before launch', 'final.sub': 'People on the waitlist get Ramvo Premium free forever.', 'final.cta': 'Join the waitlist',
+      'final.title': 'Join before launch', 'final.sub': 'The first 100 people on the waitlist get Premium free forever. Later sign-ups get 3 months free.', 'final.cta': 'Join the waitlist',
       'legal.note': 'Details: <a href="/legal/subscriptions/">Subscriptions and payments</a> · <a href="/legal/ai/">Ramvo AI notice</a>',
       'footer.home': 'Home', 'footer.trainers': 'Pricing for trainers', 'footer.legal': 'Legal documents', 'footer.tagline': '© 2026 Ramvo Ltd &middot; registered in England and Wales, company no. 17606223 &middot; info@ramvo.app'
     }
   }
 });
+</script>
+<script>
+// places left in the "first 100" offer; the line stays hidden if the numbers can't be loaded
+(function () {
+  var KEY = 'sb_publishable_xMJNZcyh0Cv1kP9SDPpJuw_6fIjy_Y3', data = null, el = document.getElementById('places');
+  function draw() {
+    if (!data || !data.offer_open) return;
+    var pl = document.documentElement.lang === 'pl';
+    el.textContent = pl ? 'Zajęte miejsca: ' + data.taken + ' ze ' + data.places : data.taken + ' of ' + data.places + ' places taken';
+    el.hidden = false;
+  }
+  fetch('https://grqzbmrxfllywmyugqlb.supabase.co/rest/v1/rpc/waitlist_places', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.ok ? r.json() : null }).then(function (d) { data = Array.isArray(d) ? d[0] : d; draw() }).catch(function () {});
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
 </script>
 </body>
 </html>

@@ -33,7 +33,7 @@ DOCS = [
     ('terms', '2.1', '2026-11-27', 'Regulamin', 'Terms of Service',
      'Zasady korzystania z Ramvo dla wszystkich: konto, zdrowie, trenerzy, treści, odpowiedzialność, reklamacje.',
      'The rules for everyone using Ramvo: account, health, trainers, content, liability, complaints.', 'doc'),
-    ('subscriptions', '1.2', '2026-11-27', 'Subskrypcje i płatności', 'Subscriptions and payments',
+    ('subscriptions', '1.3', '2026-12-04', 'Subskrypcje i płatności', 'Subscriptions and payments',
      'Plany, okresy próbne, odnowienia, rezygnacja, 14 dni na odstąpienie, zwroty, zakupy w App Store i Google Play.',
      'Plans, trials, renewals, cancelling, the 14-day right to cancel, refunds, App Store and Google Play purchases.', 'card'),
     ('trainers', '1.3', '2026-11-27', 'Warunki dla trenerów', 'Trainer Terms',
