@@ -84,7 +84,7 @@ description: How Ramvo processes personal data: what data, why, on what legal ba
     <tr><td>Pollinations.ai</td><td>generating meal and ingredient illustrations</td><td>only the dish description, no personal data</td><td>global</td></tr>
     <tr><td>Google</td><td>Google sign-in, address geocoding (Maps), Google Calendar and Meet (only if you connect them)</td><td>e-mail and name from the Google account, gym address, session times</td><td>US / EU</td></tr>
     <tr><td>Apple</td><td>Apple sign-in, Apple Health (on device), App Store</td><td>Apple identifier, health data read on the phone, purchase status</td><td>US / device</td></tr>
-    <tr><td>Stripe</td><td>web payments, tax, invoices</td><td>e-mail, name, country, billing address, VAT number, card details (held only by Stripe)</td><td>UK / EU / US</td></tr>
+    <tr><td>Stripe</td><td>web payments, tax, invoices; in-app payments from clients to Trainers (Stripe Connect)</td><td>e-mail, name, country, billing address, VAT number, payment amount and date, card details (held only by Stripe); for Trainers taking payments, the identity and bank details Stripe needs to verify them (collected by Stripe)</td><td>UK / EU / US</td></tr>
     <tr><td>RevenueCat</td><td>in-app purchase handling</td><td>account identifier, purchase status</td><td>US</td></tr>
     <tr><td>Expo</td><td>sending push notifications</td><td>device token, notification content</td><td>US</td></tr>
     <tr><td>Resend</td><td>transactional e-mails (for example reminders, confirmations)</td><td>e-mail address, message content</td><td>US</td></tr>
@@ -152,6 +152,7 @@ description: How Ramvo processes personal data: what data, why, on what legal ba
 <section id="changelog">
   <h2>Change log</h2>
   <ul class="changelog">
+    <li><strong>2.2 (4 December 2026)</strong>: Stripe also handles optional in-app payments from clients to Trainers.</li>
     <li><strong>2.1 (27 November 2026)</strong>: the controller is now Ramvo Ltd (company number 17606223), which took over from Jan Gorski (sole trader); registered office address added. Nothing else changes in how we use your data.</li>
     <li><strong>2.0 (26 November 2026)</strong>: full rewrite; UK controller; table of data, purposes, legal bases and retention; separate health-data consent; full list of providers and locations; payments, Ramvo AI, analytics, website forms; rights with the ICO and UODO.</li>
     <li><strong>1.0 (9 November 2026)</strong>: first version.</li>

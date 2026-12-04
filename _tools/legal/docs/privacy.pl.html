@@ -84,7 +84,7 @@ description: Jak Ramvo przetwarza dane osobowe: jakie dane, po co, na jakiej pod
     <tr><td>Pollinations.ai</td><td>generowanie ilustracji posiłków i składników</td><td>wyłącznie opis potrawy, bez danych osobowych</td><td>globalnie</td></tr>
     <tr><td>Google</td><td>logowanie Google, geokodowanie adresów (Maps), Kalendarz Google i Meet (tylko jeśli połączysz)</td><td>e-mail i imię z konta Google, adres siłowni, terminy sesji</td><td>USA / UE</td></tr>
     <tr><td>Apple</td><td>logowanie Apple, Apple Health (na urządzeniu), App Store</td><td>identyfikator Apple, dane zdrowotne pobierane na telefonie, status zakupu</td><td>USA / urządzenie</td></tr>
-    <tr><td>Stripe</td><td>płatności na stronie, podatki, faktury</td><td>e-mail, imię, kraj, adres rozliczeniowy, numer VAT, dane karty (tylko u Stripe)</td><td>UK / UE / USA</td></tr>
+    <tr><td>Stripe</td><td>płatności na stronie, podatki, faktury; płatności klientów dla Trenerów w aplikacji (Stripe Connect)</td><td>e-mail, imię, kraj, adres rozliczeniowy, numer VAT, kwota i data płatności, dane karty (tylko u Stripe); u Trenerów przyjmujących płatności dane tożsamości i konta bankowego, których Stripe potrzebuje do weryfikacji (zbiera je Stripe)</td><td>UK / UE / USA</td></tr>
     <tr><td>RevenueCat</td><td>obsługa zakupów w aplikacji</td><td>identyfikator konta, status zakupu</td><td>USA</td></tr>
     <tr><td>Expo</td><td>wysyłka powiadomień push</td><td>token urządzenia, treść powiadomienia</td><td>USA</td></tr>
     <tr><td>Resend</td><td>e-maile transakcyjne (np. przypomnienia, potwierdzenia)</td><td>e-mail, treść wiadomości</td><td>USA</td></tr>
@@ -152,6 +152,7 @@ description: Jak Ramvo przetwarza dane osobowe: jakie dane, po co, na jakiej pod
 <section id="changelog">
   <h2>Historia zmian</h2>
   <ul class="changelog">
+    <li><strong>2.2 (4 grudnia 2026)</strong>: Stripe obsługuje też dobrowolne płatności klientów dla Trenerów w aplikacji.</li>
     <li><strong>2.1 (27 listopada 2026)</strong>: administratorem jest teraz spółka Ramvo Ltd (numer 17606223), która przejęła Usługę od Jana Gorskiego (sole trader); dodany adres siedziby. Sposób korzystania z Twoich danych się nie zmienia.</li>
     <li><strong>2.0 (26 listopada 2026)</strong>: pełna przebudowa; administrator w UK; tabela danych, celów, podstaw i okresów; osobna zgoda na dane o zdrowiu; pełna lista dostawców z lokalizacją; płatności, Ramvo AI, analityka, formularze na stronie; prawa wobec ICO i UODO.</li>
     <li><strong>1.0 (9 listopada 2026)</strong>: pierwsza wersja.</li>

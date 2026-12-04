@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trainer Terms · Ramvo</title>
-<meta name="description" content="The B2B agreement between Ramvo and trainers: account and review, plans and client limits, content and videos, duties for client data, liability.">
+<meta name="description" content="The B2B agreement between Ramvo and trainers: account and review, plans and client limits, content and videos, in-app payments, duties for client data, liability.">
 <meta name="theme-color" content="#0B0D10">
 <link rel="canonical" href="https://ramvo.app/legal/trainers/">
 <link rel="icon" href="/assets/brand/favicon/favicon.ico" sizes="any">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ramvo">
 <meta property="og:title" content="Trainer Terms · Ramvo">
-<meta property="og:description" content="The B2B agreement between Ramvo and trainers: account and review, plans and client limits, content and videos, duties for client data, liability.">
+<meta property="og:description" content="The B2B agreement between Ramvo and trainers: account and review, plans and client limits, content and videos, in-app payments, duties for client data, liability.">
 <meta property="og:image" content="https://ramvo.app/assets/brand/ramvo-og-1200x630-1200.png">
 <meta property="og:url" content="https://ramvo.app/legal/trainers/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,13 +139,14 @@ th { color: var(--fg-muted); font-weight: 700; font-size: 0.72rem; text-transfor
   </aside>
   <main class="doc">
     <h1>Warunki dla trenerów</h1>
-    <p class="updated">Obowiązuje od 27 listopada 2026 · wersja 1.3</p>
+    <p class="updated">Obowiązuje od 4 grudnia 2026 · wersja 1.4</p>
     <details class="toc" open><summary>Spis treści</summary><ol><li><a href="#pl-parties">§1. Strony i zakres</a></li><li><a href="#pl-eligibility">§2. Konto trenera i weryfikacja</a></li><li><a href="#pl-plans">§3. Plany, limity i tryb tylko do odczytu</a></li><li><a href="#pl-content">§4. Twoje treści, filmy i marka</a></li><li><a href="#pl-conduct">§5. Zasady wobec klientów</a></li><li><a href="#pl-data">§6. Dane klientów: obowiązki administratora</a></li><li><a href="#pl-client-payments">§7. Płatności od klientów</a></li><li><a href="#pl-integrations">§8. Integracje</a></li><li><a href="#pl-liability">§9. Odpowiedzialność (B2B)</a></li><li><a href="#pl-term">§10. Czas trwania i rozwiązanie</a></li><li><a href="#pl-law">§11. Prawo i sądy</a></li><li><a href="#pl-changelog">Historia zmian</a></li></ol></details>
 <div class="summary">
   <h2>W skrócie</h2>
   <ul>
     <li>To umowa między Tobą jako przedsiębiorcą a Ramvo. Obowiązuje razem z <a href="/legal/terms/">Regulaminem</a>.</li>
     <li>Płacisz za plan według liczby aktywnych klientów. Twoi klienci nigdy nie płacą Ramvo.</li>
+    <li>Płatności od klientów w aplikacji są dobrowolne i działają przez Stripe. Jeśli z nich korzystasz, Ramvo pobiera prowizję: 5% od Twoich własnych klientów, 15% przez pierwsze 3 miesiące od klientów, których znalazło dla Ciebie Ramvo. Przelewy, BLIK i gotówka zostają bez prowizji.</li>
     <li>Gdy plan wygaśnie, panel przechodzi w tryb tylko do odczytu, a Twoi klienci dalej trenują.</li>
     <li>Twoje filmy, plany i marka należą do Ciebie. Dajesz nam tylko licencję, żeby pokazywać je Twoim klientom.</li>
     <li>Wobec danych swoich klientów jesteś osobnym administratorem danych. Chronisz je i używasz tylko do prowadzenia klienta.</li>
@@ -237,9 +238,20 @@ th { color: var(--fg-muted); font-weight: 700; font-size: 0.72rem; text-transfor
 <section id="pl-client-payments">
   <h2>§7. Płatności od klientów</h2>
   <ol>
-    <li>Ceny swoich usług ustalasz sam. Ramvo nie pobiera prowizji od Twoich usług.</li>
-    <li>Ewidencja płatności i Budżet w panelu służą do Twoich notatek. Ramvo nie przyjmuje pieniędzy od Twoich klientów w Twoim imieniu, chyba że uruchomimy taką funkcję na osobnych zasadach.</li>
-    <li>Odpowiadasz za własne podatki, rachunki i faktury dla klientów.</li>
+    <li>Ceny swoich usług ustalasz sam.</li>
+    <li>Możesz przyjmować płatności poza Ramvo (przelew, BLIK, gotówka, własny terminal). Ramvo nic za nie nie pobiera. Ewidencja płatności i Budżet w panelu pomagają Ci je śledzić.</li>
+    <li><strong>Płatności w aplikacji (dobrowolne).</strong> Możesz pozwolić klientom płacić Ci w aplikacji za sesje i pakiety. Płatności obsługuje Stripe. Żeby z nich korzystać, zakładasz konto połączone w Stripe i akceptujesz warunki Stripe (Stripe Connected Account Agreement). Pieniądze trafiają na Twoje konto Stripe, a potem na Twoje konto bankowe. To Ty jesteś sprzedawcą: Twoja nazwa widnieje na wyciągu klienta. Ramvo nie przechowuje Twoich pieniędzy.</li>
+    <li><strong>Prowizja Ramvo od płatności w aplikacji.</strong> Jest potrącana z każdej płatności, zanim trafi do Ciebie, i zawiera już opłaty za obsługę płatności:
+      <ul>
+        <li><strong>5%</strong> od płatności Twoich własnych klientów;</li>
+        <li><strong>15%</strong> od płatności klienta, który znalazł Cię przez Ramvo (wyszukiwarka trenerów lub dopasowanie w aplikacji), przez 3 miesiące od jego pierwszej płatności u Ciebie. Potem 5%.</li>
+      </ul>
+    </li>
+    <li><strong>Skąd jest klient.</strong> Klient liczy się jako znaleziony przez Ramvo tylko wtedy, gdy pierwszy kontakt z Tobą był prośbą wysłaną przez wyszukiwarkę lub dopasowanie w Ramvo. Klienci, których zapraszasz (Twoim linkiem albo zakładając im konto), oraz klienci, którzy już u Ciebie trenowali, są zawsze Twoimi własnymi klientami. Panel pokazuje źródło każdego klienta. Jeśli uważasz, że źródło jest błędne, napisz na <a href="mailto:info@ramvo.app">info@ramvo.app</a> w ciągu 30 dni od płatności. Sprawdzimy to i w razie potrzeby poprawimy prowizję.</li>
+    <li><strong>Twoi klienci nigdy nie płacą Ramvo.</strong> Klient płaci Twoją cenę i nic więcej. Nie możesz doliczać opłaty za płatność kartą. Prowizję płacisz Ty, z kwoty wypłaty.</li>
+    <li>Darmowy okres w programie Founding Trainer i w okresie próbnym obejmuje plan, a nie prowizję od płatności w aplikacji.</li>
+    <li>Możemy zmienić stawki prowizji, uprzedzając Cię mailem co najmniej 30 dni wcześniej. Płatności w aplikacji możesz wyłączyć w każdej chwili. Płatności już wykonane rozliczamy według stawek z dnia płatności.</li>
+    <li>Odpowiadasz za własne podatki, rachunki i faktury dla klientów. Ramvo wystawia Ci fakturę za swoją prowizję.</li>
   </ol>
 </section>
 
@@ -281,6 +293,7 @@ th { color: var(--fg-muted); font-weight: 700; font-size: 0.72rem; text-transfor
 <section id="pl-changelog">
   <h2>Historia zmian</h2>
   <ul class="changelog">
+    <li><strong>1.4 (4 grudnia 2026)</strong>: dobrowolne płatności od klientów w aplikacji przez Stripe i prowizja Ramvo od nich (§7).</li>
     <li><strong>1.3 (27 listopada 2026)</strong>: stroną umowy jest teraz spółka Ramvo Ltd (numer 17606223), która przejęła ją od Jana Gorskiego (sole trader) na tych samych zasadach.</li>
     <li><strong>1.2 (26 listopada 2026)</strong>: zasady pracy z osobami poniżej 18 lat.</li>
     <li><strong>1.1 (26 listopada 2026)</strong>: zakres funkcji w planach Start, Pro i Studio; nowe adresy cennika.</li>
@@ -301,13 +314,14 @@ th { color: var(--fg-muted); font-weight: 700; font-size: 0.72rem; text-transfor
   </aside>
   <main class="doc">
     <h1>Trainer Terms</h1>
-    <p class="updated">Effective from 27 November 2026 · version 1.3</p>
+    <p class="updated">Effective from 4 December 2026 · version 1.4</p>
     <details class="toc" open><summary>Contents</summary><ol><li><a href="#en-parties">§1. Parties and scope</a></li><li><a href="#en-eligibility">§2. Trainer account and review</a></li><li><a href="#en-plans">§3. Plans, limits and read-only mode</a></li><li><a href="#en-content">§4. Your content, videos and brand</a></li><li><a href="#en-conduct">§5. Rules for working with clients</a></li><li><a href="#en-data">§6. Client data: controller duties</a></li><li><a href="#en-client-payments">§7. Payments from clients</a></li><li><a href="#en-integrations">§8. Integrations</a></li><li><a href="#en-liability">§9. Liability (B2B)</a></li><li><a href="#en-term">§10. Term and termination</a></li><li><a href="#en-law">§11. Law and courts</a></li><li><a href="#en-changelog">Change log</a></li></ol></details>
 <div class="summary">
   <h2>In short</h2>
   <ul>
     <li>This is an agreement between you as a business and Ramvo. It applies together with the <a href="/legal/terms/">Terms of Service</a>.</li>
     <li>You pay for a plan by number of active clients. Your clients never pay Ramvo.</li>
+    <li>In-app card payments from clients are optional and run through Stripe. If you use them, Ramvo keeps a commission: 5% on your own clients, 15% for the first 3 months on clients Ramvo found for you. Bank transfers and cash stay free.</li>
     <li>If your plan lapses, the panel becomes read-only and your clients keep training.</li>
     <li>Your videos, plans and brand stay yours. You only give us a licence to show them to your clients.</li>
     <li>For your clients' data you are a separate data controller. You protect it and use it only to coach the client.</li>
@@ -399,9 +413,20 @@ th { color: var(--fg-muted); font-weight: 700; font-size: 0.72rem; text-transfor
 <section id="en-client-payments">
   <h2>§7. Payments from clients</h2>
   <ol>
-    <li>You set the prices of your services. Ramvo takes no commission on your services.</li>
-    <li>The payment record and Budget in the panel are for your own notes. Ramvo does not take money from your clients on your behalf, unless we launch such a feature on separate terms.</li>
-    <li>You are responsible for your own taxes, receipts and invoices for clients.</li>
+    <li>You set the prices of your services.</li>
+    <li>You can take payments outside Ramvo (bank transfer, cash, your own card reader). Ramvo charges nothing for these. The payment record and Budget in the panel help you track them.</li>
+    <li><strong>In-app payments (optional).</strong> You can let clients pay you by card in the app for sessions and packages. Payments are processed by Stripe. To use them you open a Stripe connected account and accept Stripe's terms (the Stripe Connected Account Agreement). The money goes to your Stripe account and then to your bank. You are the seller: your name appears on the client's card statement. Ramvo does not hold your money.</li>
+    <li><strong>Ramvo's commission on in-app payments.</strong> It is deducted from each payment before it reaches you, and it already includes card processing fees:
+      <ul>
+        <li><strong>5%</strong> of payments from your own clients;</li>
+        <li><strong>15%</strong> of payments from a client who found you through Ramvo (trainer search or matching in the app), for payments made in the first 3 months after that client's first payment to you. After that, 5%.</li>
+      </ul>
+    </li>
+    <li><strong>Where a client came from.</strong> A client counts as found through Ramvo only if their first contact with you was a request sent through Ramvo search or matching. Clients you invite (by your invite link or by creating their account), and clients who were already working with you, are always your own clients. The panel shows the source of every client. If you think a source is wrong, write to <a href="mailto:info@ramvo.app">info@ramvo.app</a> within 30 days of the payment and we will check it and correct the commission if needed.</li>
+    <li><strong>Your clients never pay Ramvo.</strong> A client pays your price and nothing more. You may not add a card surcharge. The commission is paid by you, out of your payout.</li>
+    <li>The free period of the Founding Trainer programme and of trials covers the plan, not the commission on in-app payments.</li>
+    <li>We may change the commission rates with at least 30 days' notice by e-mail. You can switch off in-app payments at any time; payments already made are settled at the rates in force on the day they were made.</li>
+    <li>You are responsible for your own taxes, receipts and invoices for clients. Ramvo issues you an invoice for its commission.</li>
   </ol>
 </section>
 
@@ -443,6 +468,7 @@ th { color: var(--fg-muted); font-weight: 700; font-size: 0.72rem; text-transfor
 <section id="en-changelog">
   <h2>Change log</h2>
   <ul class="changelog">
+    <li><strong>1.4 (4 December 2026)</strong>: optional in-app payments from clients through Stripe, and Ramvo's commission on them (§7).</li>
     <li><strong>1.3 (27 November 2026)</strong>: the agreement is now with Ramvo Ltd (company number 17606223), which took over from Jan Gorski (sole trader) on the same terms.</li>
     <li><strong>1.2 (26 November 2026)</strong>: rules for coaching people under 18.</li>
     <li><strong>1.1 (26 November 2026)</strong>: features in the Start, Pro and Studio plans; new price list addresses.</li>
