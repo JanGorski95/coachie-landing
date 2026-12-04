@@ -113,12 +113,12 @@
       pk: { full: 'Full subscription', workout_only: 'Workouts only', meal_only: 'Nutrition only' },
       pks: { full: 'Full', workout_only: 'Workouts', meal_only: 'Nutrition' },
       st: { paid: 'Paid', reported: 'Client reported payment', overdue: 'Overdue', open: 'Due', waived: 'Written off', partial: 'Partial' },
-      method: { transfer: 'Transfer', blik: 'BLIK', cash: 'Cash', card: 'Card', other: 'Other' },
+      method: { transfer: 'Transfer', blik: 'Card', cash: 'Cash', card: 'Card', other: 'Other' },
       cat: { rent: 'Gym rent', equipment: 'Equipment', platform: 'Platform', accounting: 'Accounting', marketing: 'Marketing', software: 'Software', education: 'Courses', hosting: 'Hosting', ai: 'AI', other: 'Other' },
       muscle: { all: 'All', legs: 'Legs', back: 'Back', shoulders: 'Shoulders', core: 'Core', chest: 'Chest', arms: 'Arms', cardio: 'Cardio', mobility: 'Mobility', glutes: 'Glutes', full_body: 'Full body', other: 'Other' },
       due: { session: 'Session', no_show: 'Session no-show', unconfirmed: 'Session (attendance not confirmed)', late_cancel: 'Late cancellation', other: 'Other' },
       today: 'today', yesterday: 'yesterday', daysAgo: function (n) { return n + ' days ago'; }, hAgo: function (n) { return n + ' h ago'; }, now: 'now',
-      dash: { title: 'Good morning, Marta', sub: function (n) { return 'You have ' + n + ' session' + (n === 1 ? '' : 's') + ' today. Here is what your clients are up to.'; },
+      dash: { title: 'Good morning, Emma', sub: function (n) { return 'You have ' + n + ' session' + (n === 1 ? '' : 's') + ' today. Here is what your clients are up to.'; },
         k: ['Active clients', 'Received this month', 'Sessions this week', 'Unread', 'Overdue', 'Plan completion', 'Average rating', 'Monthly revenue (MRR)'],
         ks: { newC: function (n) { return '+' + n + ' this month'; }, ofGoal: function (v) { return 'goal: ' + v; }, todayN: function (n) { return n + ' today'; }, conv: function (n) { return n + ' conversation' + (n === 1 ? '' : 's'); },
           dues: function (n) { return n + ' due' + (n === 1 ? '' : 's'); }, last14: 'last 14 days', reviews: function (n) { return n + ' review' + (n === 1 ? '' : 's'); }, fc: function (v) { return 'active packages · ' + v; } },
@@ -157,7 +157,7 @@
         preview: 'What clients see', from: 'from', perM: '/ month', reviews: function (n) { return n + ' review' + (n === 1 ? '' : 's'); }, years: function (n) { return n + ' years of experience'; },
         reply: 'Trainer\'s reply', complete: 'Profile complete', pkgs: 'Packages', sessions: '1:1 sessions', choose: 'Choose a package' },
       ph: { hi: function (n) { return 'Hi, ' + n; }, plan: 'Your plan', newPlan: 'New plan from your trainer', start: 'Start workout', todayW: 'Today\'s workout', streak: 'longest streak',
-        next: 'Next session', pay: 'To pay', payBtn: 'Pay', paidBtn: 'I\'ve paid', allPaid: 'All paid', reported: 'Payment reported to your trainer', transfer: 'Bank transfer to your trainer', blik: 'BLIK to phone',
+        next: 'Next session', pay: 'To pay', payBtn: 'Pay', paidBtn: 'I\'ve paid', allPaid: 'All paid', reported: 'Payment reported to your trainer', transfer: 'Bank transfer to your trainer', blik: '',
         tabs: ['Home', 'Workout', 'Chat', 'Payments'], set: 'Set', logSet: 'Log set', done: 'Exercise complete', tech: 'Technique', chatEmpty: 'Message your trainer', label: 'Client\'s phone',
         pushPlan: function (t) { return t + ' is waiting in the app.'; }, repToast: function (n, v) { return n + ': payment of ' + v + ' reported. Confirm it in Budget'; } },
       mob: 'On phones we show a simplified view. Open the full demo with the client\'s phone on a computer.'
@@ -208,7 +208,7 @@
   function grp(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, LANG === 'pl' ? ' ' : ','); }
   // Currency follows the language: PL shows zł, EN shows £ converted at a
   // fixed display rate (demo data is stored in PLN).
-  var PLN_PER_GBP = 5;
+  var PLN_PER_GBP = 4;
   function cv(n) { return LANG === 'en' ? Number(n) / PLN_PER_GBP : Number(n); }
   function cvBack(n) { return LANG === 'en' ? Number(n) * PLN_PER_GBP : Number(n); }
   function CUR() { return LANG === 'en' ? '£' : 'zł'; }
@@ -231,10 +231,13 @@
     ]).then(function (res) { EN = res[1] || {}; SNAP = prepare(res[0]); return SNAP; });
     return loading;
   }
-  // Shift every date by whole weeks (weekdays stay put) so "today" in the data is today.
+  // The data is a real calendar up to DATA_END, so until then dates stay as they are and
+  // catchUp() fills in the days since the export. After DATA_END every date moves by whole
+  // weeks (weekdays stay put), so the demo never runs empty.
+  var DATA_END = '2027-03-31';
   function prepare(raw) {
     var today = localIso(new Date());
-    var days = Math.max(0, Math.floor(diffD(today, raw.exportedOn) / 7) * 7);
+    var days = today <= DATA_END ? 0 : Math.max(0, Math.floor(diffD(today, raw.exportedOn) / 7) * 7);
     var md = (function () { var a = raw.exportedOn, b = addD(a, days); return (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7)); })();
     function walk(v, k) {
       if (Array.isArray(v)) return v.map(function (x) { return walk(x, k); });
@@ -247,11 +250,67 @@
       return v;
     }
     var s = walk(raw, '');
+    catchUp(s, addD(raw.exportedOn, days), today);
     var COL = ['#3ec6ff', '#ff4d8d', '#35d483', '#ffb020', '#ff7a45', '#a78bfa', '#5eead4', '#f472b6', '#facc15', '#60a5fa', '#c084fc', '#f4f6f8'];
-    s.clients.forEach(function (c, i) { c.color = COL[i % COL.length]; c.ini = c.name.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2); c.first = c.name.split(' ')[0]; });
+    s.clients.forEach(function (c, i) {
+      c.color = COL[i % COL.length];
+      // English names in EN ("Kasia W." -> "Sophie W."), read at render time so the language switch works
+      Object.defineProperty(c, 'ini', { get: function () { return shown(c.name).split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2); } });
+      Object.defineProperty(c, 'first', { get: function () { return shown(c.name).split(' ')[0]; } });
+    });
     s.C = {}; s.clients.forEach(function (c) { s.C[c.id] = c; });
     s.E = {}; s.library.forEach(function (e) { s.E[e.id] = e; });
     return s;
+  }
+
+  function shown(name) { return (LANG === 'en' && EN[name]) || name; }
+
+  // Days between the export and today: tick attendance, pay what fell due, move the budget on.
+  // Deterministic (a hash of the data), so every visitor sees the same numbers.
+  function hsh(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
+  function catchUp(s, from, today) {
+    if (from >= today) return;
+    var B = s.budget, paid = [], cur = today.slice(0, 7) + '-01';
+    // sessions: the last working day before today stays "to confirm"
+    var lastDay = s.sessions.map(function (x) { return x.start.slice(0, 10); }).filter(function (d) { return d < today; }).sort().pop();
+    s.sessions.forEach(function (x) {
+      var d = x.start.slice(0, 10);
+      if (d < from || d >= today || d === lastDay || x.status !== 'confirmed' || x.att) return;
+      x.att = hsh(x.c + x.start) % 100 < 6 ? 'no_show' : 'attended';
+    });
+    // dues that fell due: most get paid, a few stay overdue
+    B.dues.forEach(function (d) {
+      if (d.due_date < from || d.due_date >= today || (d.status !== 'open' && d.status !== 'partial')) return;
+      if (hsh(d.c + d.due_date + d.kind) % 100 < 12) return;
+      var rest = Number(d.amount_pln) - Number(d.discount_pln || 0) - Number(d.paid_pln || 0);
+      if (rest <= 0) return;
+      d.paid_pln = Number(d.paid_pln || 0) + rest; d.status = 'paid';
+      paid.push({ c: d.c, amount_pln: rest, method: d.kind === 'session' ? 'cash' : 'transfer', paid_on: d.due_date });
+    });
+    // forecast lines that are now in the past
+    (B.forecast.months || []).forEach(function (m) {
+      (m.income || []).forEach(function (l) {
+        if (l.date < from || l.date >= today) return;
+        if (l.source === 'planned') paid.push({ c: l.c, amount_pln: Number(l.amount), method: l.kind === 'session' ? 'card' : 'transfer', paid_on: l.date });
+        if (l.source === 'planned' || l.source === 'due') l.source = 'paid';
+      });
+    });
+    var ahead = (B.forecast.months || []).filter(function (m) { return m.month >= cur; });
+    if (ahead.length) B.forecast.months = ahead;
+    B.payments = paid.concat(B.payments).sort(function (a, b) { return a.paid_on < b.paid_on ? 1 : a.paid_on > b.paid_on ? -1 : 0; });
+    // months chart: add the new payments, open new months, keep the last 6
+    var months = B.overview.months || (B.overview.months = []);
+    var costs = function (ms) {
+      var me = monthEnd(ms);
+      return sum(B.expenses.filter(function (e) { return e.recurring === 'monthly' ? e.spent_on <= me && (!e.ends_on || e.ends_on >= ms) : e.spent_on >= ms && e.spent_on <= me; }), function (e) { return e.amount_pln; });
+    };
+    paid.forEach(function (p) {
+      var ms = p.paid_on.slice(0, 7) + '-01', m = months.filter(function (x) { return x.month === ms; })[0];
+      if (!m) { m = { month: ms, subs: 0, billed: 0, expenses: costs(ms), received: 0, sessions: 0 }; months.push(m); }
+      m.received = Number(m.received) + Number(p.amount_pln);
+    });
+    months.sort(function (a, b) { return a.month < b.month ? -1 : 1; });
+    B.overview.months = months.slice(-6);
   }
 
   // ------------------------------------------------------------------ instance
@@ -715,7 +774,8 @@
       kpi({ label: b.k[1], icon: 'clock', color: '#3ec6ff', value: grp(cv(sum(open, function (d) { return self.left(d); }))), unit: CUR(), sub: b.ks.upcoming, a: 'btab', v: '1' }) +
       kpi({ label: b.k[2], icon: 'alert', color: '#ff5c5c', value: grp(cv(sum(ov, function (d) { return self.left(d); }))), unit: CUR(), sub: b.ks.overdue(ov.length), a: 'btab', v: '1' }) +
       kpi({ label: b.k[3], icon: 'trend', color: '#a78bfa', value: grp(cv(recv - costs)), unit: CUR(), sub: b.ks.costs(zl(costs)), a: 'btab', v: '2' }) + '</div>';
-    var methods = S.budget.overview.methods || {}, mt = sum(Object.keys(methods).map(function (k) { return methods[k]; })) || 1;
+    var methods = {}; Object.keys(S.budget.overview.methods || {}).forEach(function (k) { var m = LANG === 'en' && k === 'blik' ? 'card' : k; methods[m] = (methods[m] || 0) + S.budget.overview.methods[k]; }); // no BLIK in the UK
+    var mt = sum(Object.keys(methods).map(function (k) { return methods[k]; })) || 1;
     var mHtml = Object.keys(methods).sort(function (a, c) { return methods[c] - methods[a]; }).map(function (k) { return '<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between" class="rd-sm"><span>' + (t.method[k] || k) + '</span><b>' + zl(methods[k]) + '</b></div>' + bar([[methods[k] / mt * 100, 'var(--accent)']]) + '</div>'; }).join('');
     var mf = this.monthForecast(), goal = S.trainer.goal || 6000;
     var goalHtml = '<div class="rd-goal"><span class="big">' + zl(mf.received) + '</span> <span class="rd-muted">/ ' + zl(goal) + '</span>' + bar([[mf.received / goal * 100, 'var(--success)'], [Math.max(0, (mf.total - mf.received) / goal * 100), '#3ec6ff66']]) + '<div class="rd-sm rd-muted">' + t.dash.fcEnd + ': <b style="color:var(--text)">' + zl(mf.total) + '</b></div></div>';
@@ -1202,8 +1262,8 @@
   D.startCycle = function () {
     var self = this, mods = this.o.cycle, i = 0;
     var notes = {
-      pl: ['Kasia W.: trening ukończony', 'Zapisano wpłatę 400 zł', 'Nowa wiadomość od Tomka Z.', 'Sesja przeniesiona na czwartek 17:00'],
-      en: ['Kasia W.: workout completed', 'Payment of £80 recorded', 'New message from Tomek Z.', 'Session moved to Thursday 17:00']
+      pl: ['Kasia W.: trening ukończony', 'Zapisano wpłatę 480 zł', 'Nowa wiadomość od Tomka Z.', 'Sesja przeniesiona na czwartek 17:00'],
+      en: ['Sophie W.: workout completed', 'Payment of £120 recorded', 'New message from Tom H.', 'Session moved to Thursday 17:00']
     };
     setInterval(function () {
       if (document.hidden) return;
