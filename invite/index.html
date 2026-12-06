@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to Ramvo</title>
+<meta name="description" content="A friend invited you to Ramvo, your personal AI trainer.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/brand/favicon/favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: radial-gradient(circle at 30% 0%, #1a2f4a 0%, #0b0f17 60%); color: #f3f6fb; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .logo { font-weight: 900; font-size: 28px; letter-spacing: .5px; margin-bottom: 28px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+  p { color: #b6c0cf; line-height: 1.55; margin: 0 0 22px; }
+  .btn { display: block; width: 100%; padding: 15px 18px; border-radius: 14px; font-weight: 800;
+         font-size: 16px; text-decoration: none; margin-bottom: 12px; }
+  .primary { background: #1a8fd6; color: #fff; }
+  .ghost { border: 1px solid #2c3a50; color: #f3f6fb; }
+  ol { text-align: left; color: #b6c0cf; padding-left: 20px; line-height: 1.6; margin: 26px 0 0; }
+  .code { font-family: ui-monospace, Menlo, monospace; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">RAMVO</div>
+  <h1 data-en="A friend invited you to Ramvo" data-pl="Znajomy zaprasza Cię do Ramvo">A friend invited you to Ramvo</h1>
+  <p data-en="Your personal AI trainer: workout plans, meal plans and a coach in your pocket." data-pl="Twój osobisty trener AI: plany treningowe, jadłospisy i trener w kieszeni.">Your personal AI trainer: workout plans, meal plans and a coach in your pocket.</p>
+  <a id="open" class="btn primary" href="ramvo://invite" data-en="Open in Ramvo" data-pl="Otwórz w Ramvo">Open in Ramvo</a>
+  <a class="btn ghost" href="/" data-en="Get the app" data-pl="Pobierz aplikację">Get the app</a>
+  <ol>
+    <li data-en="Install Ramvo." data-pl="Zainstaluj Ramvo.">Install Ramvo.</li>
+    <li data-en="Come back to this page and tap “Open in Ramvo”." data-pl="Wróć na tę stronę i kliknij „Otwórz w Ramvo”.">Come back to this page and tap “Open in Ramvo”.</li>
+    <li data-en="Sign up. Your friend gets a thank-you when you join Premium." data-pl="Załóż konto. Znajomy dostanie podziękowanie, gdy kupisz Premium.">Sign up. Your friend gets a thank-you when you join Premium.</li>
+  </ol>
+</main>
+<script>
+  (function () {
+    var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    var ok = /^[A-Z2-9]{6,12}$/.test(code);
+    var open = document.getElementById('open');
+    if (ok) open.href = 'ramvo://invite/' + code;
+    var pl = (navigator.language || '').toLowerCase().indexOf('pl') === 0;
+    if (pl) {
+      document.documentElement.lang = 'pl';
+      document.title = 'Zaproszenie do Ramvo';
+      document.querySelectorAll('[data-pl]').forEach(function (el) { el.textContent = el.getAttribute('data-pl'); });
+    }
+    // try to open the app straight away (does nothing if it isn't installed)
+    if (ok && /iphone|ipad|android/i.test(navigator.userAgent)) setTimeout(function () { location.href = open.href; }, 300);
+  })();
+</script>
+</body>
+</html>
